@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Track Applications - Industrial Attachment{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="search-container">
+        <h2>Attachment Applications Status</h2>
+
+        <form method="GET" action="{% url 'placements:application_list' %}" class="search-form">
+            <input
+                type="text"
+                name="admission_number"
+                value="{{ admission_query }}"
+                placeholder="Search by admission number..."
+                class="search-input"
+            >
+            <button type="submit" class="btn btn-primary">Track</button>
+            {% if admission_query %}
+                <a href="{% url 'placements:application_list' %}" class="btn btn-secondary">Reset</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="project-table">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Admission Number</th>
+                    <th>Course</th>
+                    <th>Host Organization</th>
+                    <th>Start Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td><strong>{{ app.student_name }}</strong></td>
+                        <td>{{ app.admission_number }}</td>
+                        <td>{{ app.course }}</td>
+                        <td>{{ app.host_organization.organization_name }}</td>
+                        <td>{{ app.start_date }}</td>
+                        <td>
+                            <span class="badge badge-{{ app.status|lower }}">{{ app.status }}</span>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 24px; color: #6b7280;">
+                            No attachment applications found.
+                            <a href="{% url 'placements:host_organization_list' %}">Browse host organizations to apply</a>.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

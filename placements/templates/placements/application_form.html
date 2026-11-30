@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Attachment Application{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 650px; margin: 0 auto;">
+    <h2 style="margin-bottom: 12px; color: #1e3a8a;">Industrial Attachment Application</h2>
+    {% if selected_org %}
+        <p style="margin-bottom: 20px; color: #4b5563;">
+            Applying to: <strong>{{ selected_org.organization_name }}</strong> ({{ selected_org.location }})
+        </p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div style="color: #dc2626; font-size: 0.85rem; margin-top: 4px;">
+                        {{ field.errors.0 }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Application</button>
+            <a href="{% url 'placements:host_organization_list' %}" class="btn btn-secondary">Back to Organizations</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -288,11 +288,83 @@
   }
 },
 {
+  "model": "auth.permission",
+  "pk": 33,
+  "fields": {
+    "name": "Can add attachment application",
+    "content_type": 9,
+    "codename": "add_attachmentapplication"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 34,
+  "fields": {
+    "name": "Can change attachment application",
+    "content_type": 9,
+    "codename": "change_attachmentapplication"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 35,
+  "fields": {
+    "name": "Can delete attachment application",
+    "content_type": 9,
+    "codename": "delete_attachmentapplication"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 36,
+  "fields": {
+    "name": "Can view attachment application",
+    "content_type": 9,
+    "codename": "view_attachmentapplication"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 37,
+  "fields": {
+    "name": "Can add host organization",
+    "content_type": 10,
+    "codename": "add_hostorganization"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 38,
+  "fields": {
+    "name": "Can change host organization",
+    "content_type": 10,
+    "codename": "change_hostorganization"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 39,
+  "fields": {
+    "name": "Can delete host organization",
+    "content_type": 10,
+    "codename": "delete_hostorganization"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 40,
+  "fields": {
+    "name": "Can view host organization",
+    "content_type": 10,
+    "codename": "view_hostorganization"
+  }
+},
+{
   "model": "auth.user",
   "pk": 1,
   "fields": {
-    "password": "pbkdf2_sha256$1500000$PnCCFDhZyWep7XzZvXUkR9$w5zP0AvJza7pVeumPXOK5J1vyC1ymrzl8SVvn8HJjMk=",
-    "last_login": "2026-11-11T10:42:32.916Z",
+    "password": "pbkdf2_sha256$1500000$3ANJKYbpqsvoRYCTKhFGCV$hT7ngYNmOElKcMDdz/BP2tesU+XspV5TFmbNMZLFiis=",
+    "last_login": "2026-11-11T11:08:53.408Z",
     "is_superuser": false,
     "username": "admin",
     "first_name": "",
@@ -301,6 +373,24 @@
     "is_staff": false,
     "is_active": true,
     "date_joined": "2026-11-11T10:42:32.196Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$XXrw275i17p7G45Wt7DlVi$/J32d8xUyj1YKlBvsi10o7c8x3HhNNs++eXzuQVbNQ0=",
+    "last_login": "2026-11-25T10:04:36.873Z",
+    "is_superuser": true,
+    "username": "calvin",
+    "first_name": "",
+    "last_name": "",
+    "email": "muemahkelvin169@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-25T10:04:18.924Z",
     "groups": [],
     "user_permissions": []
   }
@@ -370,11 +460,43 @@
   }
 },
 {
+  "model": "contenttypes.contenttype",
+  "pk": 9,
+  "fields": {
+    "app_label": "placements",
+    "model": "attachmentapplication"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 10,
+  "fields": {
+    "app_label": "placements",
+    "model": "hostorganization"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "4i5hutwznckgmg6c8h4ij8w5skllhxbr",
+  "fields": {
+    "session_data": ".eJxVjDsOwyAQRO9CHSG-Jk6ZPmdAC7sEJxFIxq4i391YcpFIU817M1_mYV2yXxvNfkJ2Y4pdfrsA8U3lAPiC8qw81rLMU-CHwk_a-KMife6n-3eQoeW-lvJKBkygSJakVAgi4kDohMJkXQ-iDXp0SM44Gwcpuq-1Ap2Q0si2HQNxOL8:1xW9rg:KCywL82v10DA5M9UtFutYxz2sVU-oNw66awihTgWHg0",
+    "expire_date": "2026-12-09T10:04:36.886Z"
+  }
+},
+{
   "model": "sessions.session",
   "pk": "c8u1zjenkwyxlnuci6l9f491sc651p45",
   "fields": {
     "session_data": ".eJxVjEEOwiAQRe_C2hBAYNSl-56BzDCDVA1NSrsy3l2bdKHb_977L5VwXWpau8xpZHVRVh1-N8L8kLYBvmO7TTpPbZlH0puid9r1MLE8r7v7d1Cx128NaLw_O4HA4gHIFwqAIsSRPDljmGO0GCMIFnEnV3zgHELM9lgciHp_APMTOGY:1xR5mi:Vfu6hk209vMROzCEB_TUcsJJEmQ3UsEK2zil4zDHFRc",
     "expire_date": "2026-11-25T10:42:32.919Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "m01cludiyfwss6pfahul8r4ynw6g2p16",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2hCHDqAu3fcMZGAYqRpISrsy3l2bdKHb_977LxVoXUpYe57DxOqiQB1-t0jpkesG-E711nRqdZmnqDdF77TrsXF-Xnf376BQL986EnkxFi17YceC4gY8e4jG2RR9JBQEJgAB69PABrJNYswRE55YjHp_APyPOFU:1xR5z7:656Be6pJ4aqT66ZqzrarsZQkEjhQxppwqjyJISNromc",
+    "expire_date": "2026-11-25T10:55:21.769Z"
   }
 },
 {
@@ -395,22 +517,10 @@
 },
 {
   "model": "projects.project",
-  "pk": 1,
-  "fields": {
-    "title": "AI Attendance System",
-    "student_name": "Alice Smith",
-    "registration_number": "BIT/001/2026",
-    "description": "Facial recognition attendance system",
-    "date_submitted": "2026-11-11T10:00:51.454Z",
-    "department": 1
-  }
-},
-{
-  "model": "projects.project",
   "pk": 2,
   "fields": {
     "title": "Library Management System",
-    "student_name": "Bob Jones",
+    "student_name": "Bob Joness",
     "registration_number": "BIT/002/2026",
     "description": "Automated book borrowing platform",
     "date_submitted": "2026-11-11T10:00:51.470Z",
@@ -427,6 +537,84 @@
     "description": "Secure distributed storage",
     "date_submitted": "2026-11-11T10:00:51.485Z",
     "department": 2
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 5,
+  "fields": {
+    "title": "bit 342",
+    "student_name": "calvin",
+    "registration_number": "SIT/B/01-03258/2023",
+    "description": "WEB systems 2",
+    "date_submitted": "2026-11-11T11:10:10.241Z",
+    "department": 2
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 6,
+  "fields": {
+    "title": "pytthon",
+    "student_name": "calvin",
+    "registration_number": "BIT/005/2026",
+    "description": "dhuifui",
+    "date_submitted": "2026-11-25T10:08:58.108Z",
+    "department": 1
+  }
+},
+{
+  "model": "placements.hostorganization",
+  "pk": 1,
+  "fields": {
+    "organization_name": "Safaricom PLC",
+    "location": "Nairobi",
+    "contact_email": "attachments@safaricom.co.ke",
+    "industry": "Telecommunications"
+  }
+},
+{
+  "model": "placements.hostorganization",
+  "pk": 2,
+  "fields": {
+    "organization_name": "Kenya Commercial Bank",
+    "location": "Nairobi",
+    "contact_email": "hr@kcbgroup.com",
+    "industry": "Banking & Finance"
+  }
+},
+{
+  "model": "placements.hostorganization",
+  "pk": 3,
+  "fields": {
+    "organization_name": "Andela Kenya",
+    "location": "Remote / Nairobi",
+    "contact_email": "internships@andela.com",
+    "industry": "Software Engineering"
+  }
+},
+{
+  "model": "placements.attachmentapplication",
+  "pk": 1,
+  "fields": {
+    "student_name": "Alice Wanjiku",
+    "admission_number": "BIT/012/2026",
+    "course": "BSc. Information Technology",
+    "host_organization": 1,
+    "start_date": "2027-01-15",
+    "status": "Approved"
+  }
+},
+{
+  "model": "placements.attachmentapplication",
+  "pk": 2,
+  "fields": {
+    "student_name": "Brian Otieno",
+    "admission_number": "BIT/034/2026",
+    "course": "BSc. Computer Science",
+    "host_organization": 3,
+    "start_date": "2027-02-01",
+    "status": "Pending"
   }
 }
 ]

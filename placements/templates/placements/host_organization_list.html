@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Host Organizations - Industrial Attachment{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="search-container">
+        <h2>Available Host Organizations</h2>
+        <a href="{% url 'placements:apply_attachment' %}" class="btn btn-success">Apply for Attachment</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="project-table">
+            <thead>
+                <tr>
+                    <th>Organization Name</th>
+                    <th>Location</th>
+                    <th>Contact Email</th>
+                    <th>Industry</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for org in organizations %}
+                    <tr>
+                        <td><strong>{{ org.organization_name }}</strong></td>
+                        <td>{{ org.location }}</td>
+                        <td>{{ org.contact_email }}</td>
+                        <td>{{ org.industry }}</td>
+                        <td>
+                            <a href="{% url 'placements:apply_attachment_for_org' org.id %}" class="btn btn-sm btn-primary">
+                                Apply Now
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 24px; color: #6b7280;">
+                            No host organizations are currently available. Please check back later or add one via Admin.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

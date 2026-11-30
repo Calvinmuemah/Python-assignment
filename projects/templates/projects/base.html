@@ -10,13 +10,15 @@
 </head>
 <body>
 
-    <!-- Navigation Menu (Question 4a) -->
+    <!-- Navigation Menu (Question 4a + Assignment 2 Placements) -->
     <nav class="navbar">
         <a href="{% url 'home' %}" class="brand">StudentProjectSystem</a>
         <ul class="navbar-nav">
             <li><a href="{% url 'home' %}">Home</a></li>
             <li><a href="{% url 'project_list' %}">Projects</a></li>
             <li><a href="{% url 'project_create' %}">Add Project</a></li>
+            <li><a href="{% url 'placements:host_organization_list' %}">Host Organizations</a></li>
+            <li><a href="{% url 'placements:application_list' %}">Applications</a></li>
             {% if user.is_authenticated %}
                 <li><span class="user-status">User: {{ user.username }}</span></li>
                 <li><a href="{% url 'logout' %}" class="btn btn-sm btn-secondary">Logout</a></li>
@@ -28,12 +30,20 @@
 
     <!-- Main Content Area -->
     <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'success' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
         {% block content %}
         {% endblock %}
     </main>
 
     <footer>
-        <p>&copy; 2026 Student Project Management System</p>
+        <p>&copy; 2026 Student Project &amp; Industrial Attachment Management System</p>
     </footer>
 
 </body>

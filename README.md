@@ -259,18 +259,42 @@ All unit and functional integration tests pass successfully with 100% compliance
 
 ---
 
+## Assignment 2: Industrial Attachment Management System (`placements`)
+
+### 1. Application Setup (`placements`)
+- Created the `placements` app inside the existing `StudentProjectSystem` project (`python manage.py startapp placements`) and registered `'placements'` in `INSTALLED_APPS` in `StudentProjectSystem/settings.py`.
+
+### 2. Database Models & Relationship (`placements/models.py`)
+- **`HostOrganization`**: `organization_name` (`CharField`), `location` (`CharField`), `contact_email` (`EmailField`), `industry` (`CharField`).
+- **`AttachmentApplication`**: `student_name` (`CharField`), `admission_number` (`CharField`), `course` (`CharField`), `host_organization` (`ForeignKey` to `HostOrganization` with `on_delete=models.CASCADE` and `related_name='applications'`), `start_date` (`DateField`), `status` (`CharField` with choices `Pending`, `Approved`, `Rejected`, defaulting to `'Pending'`).
+
+### 3. Admin Customization (`placements/admin.py`)
+- Registered `HostOrganization` and `AttachmentApplication` with `ModelAdmin` subclasses customizing `list_display`, `list_filter`, `search_fields`, and `list_editable = ('status',)` so administrators can manage organizations and update application statuses directly.
+
+### 4. Views, URLs, ModelForm & Templates
+- **`host_organization_list` (`/placements/`)**: Retrieves all `HostOrganization` records and renders `placements/templates/placements/host_organization_list.html` (extending `base.html`) as an HTML table using `{% for org in organizations %}` and `{% url 'placements:apply_attachment_for_org' org.id %}` to link directly to the application form for each organization.
+- **`apply_attachment` (`/placements/apply/` & `/placements/apply/<int:org_id>/`)**: Uses `AttachmentApplicationForm` (`ModelForm`), handles both `GET` and `POST`, validates and saves valid applications, displays a success message via Django's `messages.success(...)`, and redirects to status tracking.
+- **`application_list` (`/placements/applications/`)**: Enables students to view and search/track their attachment application statuses by admission number.
+
+### 5. Three Practical Measures to Protect the Application and Student Data in Production
+1. **Disable Debug Mode and Externalize Secrets (`DEBUG = False`, `SECRET_KEY`, `ALLOWED_HOSTS`)**: Set `DEBUG = False` so stack traces and environment variables are never exposed to users, load `SECRET_KEY` and database credentials from environment variables instead of source control, and restrict `ALLOWED_HOSTS` to the university's official domain.
+2. **Enforce HTTPS and Secure Cookie Flags**: Serve all traffic over TLS/HTTPS (`SECURE_SSL_REDIRECT = True`) and enable `SESSION_COOKIE_SECURE = True`, `CSRF_COOKIE_SECURE = True`, and HSTS (`SECURE_HSTS_SECONDS`) to protect student personal information and session tokens from interception in transit.
+3. **Role-Based Access Control, Input Validation & Database Protection**: Restrict administrative views (modifying host organizations and updating application statuses) to authenticated staff/admin users, rely on Django's built-in CSRF protection, template auto-escaping (XSS prevention), and parameterized ORM queries (SQL injection prevention), and schedule regular encrypted backups of the production database.
+
+---
+
 ## Quick Setup & Running Instructions
 
 ```bash
-git clone git@github.com:camelcase-lover/StudentProjectSystem.git
-cd StudentProjectSystem
+git clone https://github.com/Calvinmuemah/Python-assignment.git
+cd Python-assignment
 python3 -m venv venv
 source venv/bin/activate       # (On Windows: venv\Scripts\activate)
 pip install -r requirements.txt
 python manage.py runserver
 ```
 
-*(Alternatively via HTTPS: `git clone https://github.com/camelcase-lover/StudentProjectSystem.git`)*
+*(Alternatively via SSH: `git clone git@github.com:Calvinmuemah/Python-assignment.git`)*
 
 Open `http://127.0.0.1:8000/` in your browser.
 
